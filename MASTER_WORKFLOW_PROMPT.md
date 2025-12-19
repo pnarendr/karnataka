@@ -104,9 +104,12 @@ Before saving, verify:
 ### Step 2: Truth > Convenience
 *   **NEVER** use a competitor's photo for a specific property.
 *   **STOP** and ask the User if an official "Wow" shot cannot be verifiably scraped.
+*   **CRITICAL FORBIDDEN ACTION:** Do NOT use the `generate_image` tool until all other options (scraping, user dialogue, asking user to scrape) are exhausted and the User has explicitly approved AI generation for a specific gap.
 
-### Step 3: Human-in-the-Loop Verification
-Present the scraped gallery to the User for a "Vibe Check" before finalizing.
+### Step 3: Human-in-the-Loop Collaboration
+1.  **Present Gaps:** Report any `MISSING` or `LOW_QUALITY` assets to the User.
+2.  **Ask for Help:** Specifically ask the User: *"I am struggling to find high-res assets for [X]. Would you like to provide a direct link, upload the file, or perform a manual scrape?"*
+3.  **Vibe Check:** Present the scraped gallery to the User for a "Vibe Check" before finalizing.
 
 ---
 

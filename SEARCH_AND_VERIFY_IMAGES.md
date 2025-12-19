@@ -119,20 +119,22 @@ Return a manifest keyed by placeholder path:
 }
 ```
 
-### Step 7: Fallback & Recovery Protocol (Interactive)
-**If NO valid verified asset, TIER A, or TIER B candidate is found:**
+### Step 7: Fallback & Recovery Protocol (Interactive Hierarchy)
+**If NO valid verified asset is found after exhaustive search:**
 
-Do NOT silently fail or hallucinate. Instead, **engage the user** with the following options:
+Do NOT silently fail or hallucinate. Follow this strict hierarchy:
 
-1.  **Option A: Synthetic Generation (AI)**
-    -   Propose a specific, high-fidelity prompt for the `generate_image` tool.
+1.  **Level 1: Dialogue (User Input)**
+    -   Inform the user of the specific gap.
+    -   Ask the user if they can provide a source or if they can perform a manual scrape of a specific site.
+2.  **Level 2: Atmospheric Substitution**
+    -   Ask the user if a generic but high-quality atmospheric shot (e.g., "Bangkok Twilight Skyline" instead of "Specific Rooftop Bar") is acceptable.
+3.  **Level 3: AI Synthetic Generation (Absolute Last Resort)**
+    -   ONLY propose this AFTER Level 1 and 2 are exhausted.
+    -   Propose a specific, high-fidelity prompt for the `generate_image` tool and wait for explicit "GO" from the user.
     -   *Example:* "I cannot find a verified license-free image for `Golden Triangle Boat`. Shall I generate one with this prompt: *'Cinematic wide shot, long-tail boat on Mekong River at golden hour, misty mountains in background, hyper-realistic, 8k'*?"
 
-2.  **Option B: User Provision (Paste)**
-    -   Invite the user to paste an image directly into the chat/filesystem.
-    -   *Example:* "Or, if you have a specific image, please paste it here or place it in `public/images/` and tell me the filename."
-
-**Action:** Wait for user decision before proceeding with a placeholder.
+**Action:** Wait for user decision before proceeding with any placeholder or generation.
 
 ## Anti-Hallucination Stop Conditions
 -   **Never** use a URL you haven't verified with a HEAD/GET request.
